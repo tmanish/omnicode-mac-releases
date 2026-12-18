@@ -10,7 +10,9 @@
      Gemini**, **OpenAI**, or any **Custom** OpenAI/Anthropic/Gemini-compatible endpoint.
    - **Local AI (100% offline):** Start [Localist](https://github.com/tmanish/localist-releases)
      (`http://127.0.0.1:42042/v1`), **Ollama** (`http://localhost:11434/v1`), or **LM Studio**
-     (`http://localhost:1234/v1`), open **Settings ▸ Local models**, and click **Discover models**.
+     (`http://localhost:1234/v1`), choose it under **Settings ▸ Connections ▸ Local models ·
+     optional** (or the **Local AI** menu on the Welcome card), and click **Discover models** (or
+     **Discover Localist models**) followed by **Save connection**.
 2. **Open a project (`⌘O`).** Select your repository's root folder so Git status, branches, diffs,
    and build/test detection light up in the right-hand Inspector.
 3. **Send a prompt (`⌘Return`).** Start in **Plan** mode to explore and design read-only, or choose
@@ -34,30 +36,53 @@ switches automatically while honoring your project's privacy settings and any at
 
 ---
 
+## Permissions & Approval Scopes
+
+Control how much autonomy the agent has from the permissions bar beneath the composer:
+
+- **Ask every time *(default)*:** Reads, searches, and Git inspection run without prompts; every
+  file write/edit and shell command asks for your review (`⇧⌘A`).
+- **Accept edits:** Auto-applies workspace file writes, edits, and moves while keeping repository
+  instruction files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules`) and shell commands gated
+  by explicit approval.
+- **Auto safe checks:** Auto-applies workspace edits and single-command sandboxed test, build, and
+  typecheck runners (`swift test`, `swift build`, `pytest`, `npm test`, `pnpm test`, `cargo test`,
+  `go test`, `tsc --noEmit`, etc.) while blocking shell chaining, pipes, and redirections.
+- **Scoped file approval:** When reviewing a file edit, you can allow up to five edits to that exact
+  file for five minutes in the current run. Active scopes remain visible and revocable above the
+  composer.
+- **Security review:** Open **Task options ▸ Security review** in the composer for structured
+  finding, recipient, and paired reproduction/fix verification workflows.
+
+---
+
 ## Inspector Workflows
 
 Toggle the right Inspector anytime with **`⌥⌘B`**:
 
-- **Session Details (`⇧⌘I`):** View active context usage, token & USD cost estimates, changed files,
+- **Details (`⇧⌘I`):** View active context usage, token & USD cost estimates, changed files,
   background processes, task acceptance criteria, and selective **Undo** receipts for agent file
   writes, edits, moves, and deletes.
+- **Code:** Shows the active file name. Browse files with syntax highlighting, click line numbers to
+  pin `@path#Lstart-Lend` into your prompt, or click **Edit** (`⌘S`) for conflict-checked inline
+  edits (with unsaved-change protection before switching files or quitting).
+- **Git:** Switch or create local branches, **Stage all** or **Unstage** individual files, click
+  **Stage hunk** or **Discard hunk** directly on `@@` diff headers, generate a commit message with
+  **Draft** or copy a Markdown PR summary with **Copy PR**, and commit staged changes.
 - **Artifacts:** Inspect versioned (`v1..vN`) deliverables written via `write_artifact` or `/artifact`
   — rendered Markdown (with GFM tables, callouts, checklists, and Mermaid diagrams), HTML UI
   prototypes, SVGs, native SVG Mermaid flowcharts/sequence/state diagrams, and SQL/JSON/code specs.
   Toggle **Preview / Source**, **Copy**, **Export**, or **Save to project**.
-- **Code:** Browse files with syntax highlighting, click line numbers to pin `@path#Lstart-Lend`
-  into your prompt, or click **Edit** (`⌘S`) for quick conflict-checked inline edits.
-- **Git:** Switch or create local branches, **Stage all** or **Unstage** individual files, click
-  **Stage hunk** or **Discard hunk** directly on `@@` diff headers, generate a commit message with
-  **Draft** or copy a Markdown PR summary with **Copy PR**, and commit staged changes.
-- **Diagnostics (`⇧⌘D`):** Run auto-detected **▶ Build**, **✓ Test**, or **↻ Re-run** checks. Click
-  any parsed Swift/Clang, TypeScript, Python, Rust, or Go diagnostic to open its source line, or
-  click **Fix with Agent** to attach the file and pre-fill the fix prompt.
+- **Terminal (`⌃`` ` ``):** Supervised PTY terminals and owned background processes with explicit
+  stop controls.
 - **Browser:** Preview local web pages or start an auto-detected dev server (`vite`, `next`,
   `astro`, `uvicorn`, `flask`, `cargo run`, `go run`, `python3 -m http.server`) on `127.0.0.1` with
   external internet blocked, live server logs, and one-click **Send logs to Agent**.
-- **Processes (`⌃`` ` ``):** Supervised PTY terminals and owned background processes with explicit
-  stop controls.
+- **Diagnostics (`⇧⌘D`):** Run auto-detected **▶ Build**, **✓ Test**, or **↻ Re-run** checks. Click
+  any parsed Swift/Clang, TypeScript, Python, Rust, or Go diagnostic to open its source line, or
+  click **Fix with Agent** to attach the file and pre-fill the fix prompt.
+- **Preview:** Inspect a supervised owned web process with explicit per-origin preview and Web
+  Inspector grants.
 
 ---
 
@@ -77,13 +102,16 @@ clipboard with **`⌘V`**, drag files from Finder into the composer, or type `/`
 
 | Slash command | Action |
 | --- | --- |
-| `/plan` | Switch to read-only **Plan** mode |
-| `/build` | Switch to **Agent** (`Build`) mode (or trigger a quick project build) |
-| `/artifact` | Ask the agent to author a versioned diagram, spec, or prototype in **Artifacts** |
-| `/arena` | Open **Multi-Model Arena** (`Ask & Compare`) |
-| `/stress-test` | Run a read-only multi-model **Security Stress-Test** on current changes |
-| `/compact` | Summarize older turns into a validated checkpoint while preserving full disk history |
-| `/clear` | Start a fresh session |
+| `/plan` | Switch composer to read-only **Plan** mode |
+| `/agent` | Switch composer to **Agent** (`Build`) mode |
+| `/build` | Run a 1-click sandboxed project build directly in **Diagnostics** |
+| `/test` | Prompt the agent to run relevant tests, report results, and fix failures |
+| `/review` | Prompt the agent to review current changes for bugs, security issues, and regressions |
+| `/artifact` | Ask the agent to publish an architecture doc, Mermaid diagram, SVG, or HTML prototype in **Artifacts** |
+| `/arena` | Open **Multi-Model Arena** (**Ask & Compare**) |
+| `/stress` | Open **Multi-Model Arena** (**Security Stress-Test**) |
+| `/compact` | Compact older completed turns into a validated checkpoint while preserving full disk history |
+| `/<skill>` | Insert any discovered workspace skill or project instruction workflow (`AGENTS.md`, `.agents/skills`, `.claude/commands`) |
 
 ---
 
@@ -91,21 +119,23 @@ clipboard with **`⌘V`**, drag files from Finder into the composer, or type `/`
 
 | Shortcut | Action |
 | --- | --- |
-| `⌘N` | New coding session |
+| `⌘N` | New Session |
 | `⇧⌘N` | New tool-free Chat |
-| `⌘O` | Open project folder |
+| `⌘O` | Open Project |
 | `⌘,` | Settings & Model Connections |
 | `⇧⌘M` | Choose Model / Configure `⇄ By Mode` |
-| `⌘Return` | Run prompt |
+| `⌘Return` | Run Prompt |
 | `⌘.` | Stop active run |
 | `⌃⌘R` | Continue paused run |
-| `⌘L` | Focus composer |
-| `⇧⌘F` | Search sessions, files, symbols, and references |
-| `⌃⌘S` | Toggle left sidebar |
-| `⌥⌘B` | Toggle right inspector |
+| `⇧⌘A` | Review Pending Approval |
+| `⌘L` | Focus Composer |
+| `⇧⌘F` | Search Sessions and Files |
+| `⇧⌘R` | Refresh Project |
+| `⌃⌘S` | Toggle Sidebar |
+| `⌥⌘B` | Toggle Inspector |
 | `⇧⌘I` | Show Session Details |
 | `⇧⌘D` | Show Diagnostics |
-| `⌃`` ` `` | Show Terminal / Processes |
+| `⌃`` ` `` | Show Terminal |
 | `⌥⌘A` | Open Multi-Model Arena |
 | `⇧⌥⌘A` | Run Security Stress-Test |
 | `⌘S` | Save active file in Code Quick-Edit |

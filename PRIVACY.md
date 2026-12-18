@@ -61,13 +61,16 @@ minimum on sensitive repositories so cloud providers cannot be used with that pr
   - Bounded offline build caches (`32 MiB` per project, 7-day idle expiry, clearable anytime from
     **Session Details ▸ Clear saved project cache**).
   - Installed-release downgrade protection metadata (`ReleaseTrust/install-state.json`).
+- **History exports (user-initiated):** when you click **Export history** in **Omnicode ▸ Updates &
+  History**, Omnicode writes a plaintext backup with SHA-256 integrity digests to the folder you
+  choose, explicitly excluding Keychain credentials and private filesystem-recovery payloads.
 - **UI preferences:** window layout widths, appearance, pinned/recent models, mode-paired model
   assignments, and saved reusable procedures in standard macOS app defaults.
 
 ## Removing local data
 
-- Delete individual chats from the sidebar, clear a project's execution cache from **Session
-  Details**, or remove saved API keys in **Settings ▸ Connections** (`⌘,`).
+- Delete individual chats from the sidebar, clear a project's execution cache from **Details**, or
+  click **Remove saved key** on any connection in **Settings ▸ Connections** (`⌘,`).
 - To remove all local Omnicode data completely, quit Omnicode, remove any saved keys in **Settings**
   (or Keychain Access under `com.omnicode.mac.provider-credentials`), and delete
   `~/Library/Application Support/Omnicode/`.

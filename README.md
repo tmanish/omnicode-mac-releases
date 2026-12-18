@@ -44,10 +44,10 @@ folders, SSH keys, cloud credentials, and local databases stay off-limits.
   reasoning model for **Plan**, a fast coding model for **Build**, and a free local model for
   **Quick Tasks** (commit messages and pull-request summaries). Switching modes flips the active
   model automatically.
-- **Compare models side by side in the Arena.** Ask 2–4 models the same architecture question in
-  **Ask & Compare**, or run a read-only **Security Stress-Test** (`⇧⌥⌘A`) across OpenRouter and
-  local models at once to surface subtle bugs, race conditions, and broken invariants before you
-  ship.
+- **Compare models side by side in the Arena.** Open the **Multi-Model Arena** (`⌥⌘A`) to ask 2–4
+  models the same architecture question in **Ask & Compare**, or run a read-only **Security
+  Stress-Test** (`⇧⌥⌘A`) across OpenRouter and local models at once to surface subtle bugs, race
+  conditions, and broken invariants before you ship.
 - **Create versioned Artifacts offline.** Ask the agent for a system spec, UI prototype, database
   schema, SVG graphic, or architecture diagram. Omnicode renders GFM Markdown tables, callouts,
   HTML prototypes, SVGs, and native SVG Mermaid flowcharts, sequence diagrams, and state diagrams
@@ -95,9 +95,12 @@ while self-healing streamed tool JSON and preserving reasoning continuity across
   `~/Desktop`, `~/Downloads`), SSH/GPG/AWS/cloud keys, browser profiles, Keychains, LaunchAgents,
   shell startup files, or local Homebrew/system databases (`~/.ssh`, `/opt/homebrew/var`, etc.) is
   blocked at the path and sandbox layers.
-- **Approval modes you control.** Choose **Ask Every Time**, **Auto-approve Safe** (reads, searches,
-  and non-destructive checks), or **Trusted Project** per session—or scope an approval to up to five
-  edits on one exact file for five minutes.
+- **Approval modes you control.** Pick the autonomy level that fits the task right from the
+  composer: **Ask every time** (*ask before edits and commands*), **Accept edits** (*auto-accept
+  workspace edits while protecting instruction files like `AGENTS.md` and asking before commands*),
+  or **Auto safe checks** (*also auto-run single-command sandboxed test, build, and typecheck
+  runners*). Reads, searches, and Git inspection never interrupt you, and you can also grant a
+  five-edit, five-minute scope on one exact file.
 - **Selective Undo for agent file changes.** Direct file writes, edits, moves, and deletes record
   private before/after snapshots so you can restore an individual file change with conflict checks.
 - **Keychain storage & live secret redaction.** API keys live in macOS Keychain (`com.omnicode.mac.provider-credentials`)
@@ -114,9 +117,10 @@ while self-healing streamed tool JSON and preserving reasoning continuity across
 
 ## Download and install
 
-1. Download the latest **`Omnicode-VERSION-BUILD.zip`** (or `.dmg`) from
+1. Download the latest **`Omnicode-VERSION-BUILD.zip`** (along with `update-manifest.json` and
+   `update-manifest.sig` if you want to verify updates offline) from
    [Releases](https://github.com/tmanish/omnicode-mac-releases/releases/latest).
-2. Extract it and drag **Omnicode** to your **Applications** folder.
+2. Extract the archive and drag **Omnicode** to your **Applications** folder.
 3. Open **Omnicode** from Applications. On the Welcome screen, click **Connect OpenRouter** (or
    choose **Other API Keys** / **Local AI**), paste your key, pick a model preset, and open a
    project folder with **⌘O**.
@@ -136,13 +140,14 @@ What each release file is:
 ## Updates and history backups
 
 Omnicode never silently replaces itself or runs background updaters behind your back. Open
-**Omnicode ▸ Updates & History…** to:
+**Omnicode ▸ Updates & History** to:
 
-- **Verify a downloaded update ZIP** locally against its `update-manifest.json` and detached
-  Ed25519 `update-manifest.sig` before you install it, with automatic downgrade and history-format
-  compatibility checks.
-- **Export or restore session history** (`Export history…` / `Restore to new folder…`) with SHA-256
-  integrity manifests, plus automatic original-format backups before any archive schema migration.
+- **Verify a downloaded update ZIP (`Choose update ZIP`)** locally against `update-manifest.json`
+  and `update-manifest.sig` in the same folder before you install it, with automatic publisher-key,
+  downgrade, and history-format compatibility checks.
+- **Export or restore session history** (**Export history** / **Restore to new folder**) with
+  SHA-256 integrity manifests, plus automatic original-format backups before any archive schema
+  migration.
 
 ## Privacy
 
